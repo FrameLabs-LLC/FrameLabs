@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Labs — Upscale video in your browser</title>
+  <meta name="description" content="A real browser video upscaler. Open the workspace in a new tab, drop a clip, preview 2×, 3× or 4× on your GPU, and export with the audio kept. Nothing is uploaded.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="Frame Labs — Upscale video in your browser">
+  <meta property="og:description" content="Real-time WebGL2 preview. Real export with audio. No install, no upload.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/browser-app.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo-512.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#open">Skip to the tool</a>
+
+  <div class="announce">
+    <div class="wrap announce__inner">
+      <span class="dot" aria-hidden="true"></span>
+      <span><strong>The browser video upscaler is live</strong> — it opens in its own tab.</span>
+      <a href="upscaler.html" target="_blank" rel="noopener">Open it <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <header class="site-head" id="siteHead">
+    <div class="wrap head__inner">
+      <a class="brand" href="#top" aria-label="Frame Labs home">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>Frame Labs</span>
+      </a>
+
+      <nav class="nav" id="navLinks" aria-label="Primary">
+        <a href="#open">Upscaler</a>
+        <a href="#how">How it works</a>
+        <a href="#engine">Engine</a>
+        <a href="#desktop">Desktop app</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="head__actions">
+        <span class="version">Browser tool</span>
+        <a class="btn btn--light btn--sm" href="upscaler.html" target="_blank" rel="noopener">Open tool ↗</a>
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- -------------------------------------------------------------- hero -->
+    <section class="hero hero--landing" id="top">
+      <div class="wrap">
+        <div class="hero__head">
+          <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Browser tool · Opens in a new tab</span>
+          <h1>Upscale video<br><span class="muted">in your browser.</span></h1>
+          <p class="hero__lede">
+            Open the workspace, drop a clip, and preview it at <strong>2×, 3× or 4×</strong> on your GPU.
+            Tune the detail, compare against the original, then export with the audio kept.
+            No install, no upload, no account.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--light btn--lg" href="upscaler.html" target="_blank" rel="noopener">
+              Open the Video Upscaler
+              <svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="btn btn--outline btn--lg" href="#how">How it works</a>
+          </div>
+          <ul class="hero__chips">
+            <li>2× · 3× · 4×</li>
+            <li>Real-time GPU preview</li>
+            <li>MP4 or WebM export</li>
+            <li>Audio kept</li>
+            <li>Files stay local</li>
+          </ul>
+        </div>
+
+        <figure class="showcase" id="open">
+          <div class="showcase__bar">
+            <span class="showcase__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="showcase__url">framelabs / upscaler</span>
+            <span class="showcase__badge">Opens in a new tab ↗</span>
+          </div>
+          <a class="showcase__shot" href="upscaler.html" target="_blank" rel="noopener" aria-label="Open the Frame Labs browser video upscaler in a new tab">
+            <img src="assets/browser-app.jpg" width="1440" height="900" alt="The Frame Labs Browser Video Upscaler workspace showing a video preview with a before and after split, scale and export settings.">
+            <span class="showcase__overlay"><span class="btn btn--light btn--sm">Open the workspace</span></span>
+          </a>
+          <figcaption class="showcase__foot">
+            <span>Drop a clip · preview on the GPU · export with audio</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- specs -->
+    <section class="specs" aria-label="Tool facts">
+      <div class="wrap specs__inner">
+        <div><strong>WebGL2</strong><span>GPU preview</span></div>
+        <div><strong>2× · 3× · 4×</strong><span>Scalable output</span></div>
+        <div><strong>Real time</strong><span>Export recording</span></div>
+        <div><strong>0 bytes</strong><span>Uploaded anywhere</span></div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------- how -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="kicker">How it works</span>
+          <h2>A full workspace, in one new tab.</h2>
+          <p>The landing page stays light. The tool itself opens separately so the preview, settings and export have room to breathe.</p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <span>01</span>
+            <h3>Open the tab</h3>
+            <p>Click any “Open the Video Upscaler” button. The workspace loads with its own settings, preview and export panel — no install and no sign-in.</p>
+          </article>
+          <article class="step">
+            <span>02</span>
+            <h3>Drop a clip</h3>
+            <p>Pick a file or drag one in. The browser decodes it locally, then the GPU pipeline renders every frame at your chosen scale.</p>
+          </article>
+          <article class="step">
+            <span>03</span>
+            <h3>Export with audio</h3>
+            <p>Choose scale, detail, frame rate, format and bitrate. The recorder captures the enhanced canvas and the original audio into a downloadable file.</p>
+          </article>
+        </div>
+
+        <div class="how__note">
+          <strong>Why a separate tab?</strong> A video workspace needs a stable canvas, its own keyboard shortcuts and room for a long real-time export.
+          The new tab keeps all of that isolated from the marketing page — close it whenever you are done.
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- features -->
+    <section class="section section--soft" id="features">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="kicker">In the workspace</span>
+          <h2>Settings that actually change the file.</h2>
+          <p>Every control is wired to the renderer or the recorder. There are no decorative switches.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <span class="card__num">01</span>
+            <h3>Live split preview</h3>
+            <p>The original plays on the left, the enhanced frames on the right. Drag the handle while the clip runs to inspect edges, grain and text.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">02</span>
+            <h3>Real render settings</h3>
+            <p>Scale, detail, frame rate, bitrate and format are applied before the recorder starts. Changing a value re-renders the current frame immediately.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">03</span>
+            <h3>Audio kept</h3>
+            <p>The workspace captures the clip’s own audio track and muxes it into the export when the browser supports it. You can switch audio off in one click.</p>
+          </article>
+          <article class="card">
+            <span class="card__num">04</span>
+            <h3>Local from start to finish</h3>
+            <p>The file is read with the File API, rendered in WebGL and recorded in the tab. No frame is uploaded and no account is created.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------- engine -->
+    <section class="section" id="engine">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="kicker">The engine</span>
+          <h2>Shader first. Recorder second.</h2>
+          <p>The browser build is honest about what it is: a fast GPU resampler with a real export path, not a neural network pretending to be one.</p>
+        </div>
+
+        <div class="engine__split">
+          <div>
+            <h3>Preview pipeline</h3>
+            <p>Each frame is uploaded to a WebGL2 texture and resized in two separable Lanczos3 passes, followed by an adjustable five-tap unsharp pass. It runs at display speed on the GPU you already have.</p>
+          </div>
+          <div>
+            <h3>Export pipeline</h3>
+            <p><code>canvas.captureStream()</code> turns the enhanced canvas into a live video track. The clip’s audio track is added, and <code>MediaRecorder</code> writes MP4 or WebM — whichever the browser supports. Recording happens in real time.</p>
+          </div>
+        </div>
+
+        <div class="honest">
+          <h3>What the browser does not do</h3>
+          <p>
+            It does not run Real-ESRGAN. Neural upscaling needs the native models and a desktop GPU runtime, which is what the
+            <a href="#desktop">Windows Video Upscaler</a> is for. The browser build says “GPU · WebGL2” or “CPU · Canvas 2D” in its Engine field,
+            and it never labels a shader resize as AI.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ formats -->
+    <section class="section section--soft" id="formats">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="kicker">Formats &amp; limits</span>
+          <h2>What goes in, what comes out.</h2>
+        </div>
+
+        <div class="engine__split">
+          <div>
+            <h3>Input</h3>
+            <p>Any container this browser can decode — usually MP4 (H.264), WebM (VP8/VP9/AV1) and, on many systems, MOV. The workspace reads the real resolution, duration and frame size from the file.</p>
+          </div>
+          <div>
+            <h3>Output</h3>
+            <p>The format list is built from what your browser can actually record: MP4 with H.264/AAC when available, otherwise WebM with VP9 or VP8 plus Opus. 24, 30 or 60 fps capture and a 4–40 Mbps bitrate.</p>
+          </div>
+        </div>
+
+        <div class="how__note">
+          <strong>Limits:</strong> the output canvas is capped at 8192 px per side and 34 MP. A 1080p clip can reach 4× (7680 × 4320) on a strong GPU;
+          a 1440p clip tops out at 3×. The workspace shows the exact output size before it starts, and refuses anything over the cap.
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------- desktop -->
+    <section class="section" id="desktop">
+      <div class="wrap">
+        <div class="section__head">
+          <span class="kicker">Also on the desktop</span>
+          <h2>When you need real AI.</h2>
+          <p>The Windows Video Upscaler runs Real-ESRGAN on every frame, keeps the audio in sync and exports a finished file at full quality — no real-time recording.</p>
+        </div>
+
+        <div class="desktop">
+          <div class="desktop__copy">
+            <span class="pill">Windows 10 / 11 · v1.0.3</span>
+            <h3>Frame Labs Video Upscaler</h3>
+            <p>A local studio for footage: 2×, 3× and 4× AI upscaling, General / Anime / Anime Video models, a queue with live FPS and ETA, and MP4, MKV or MOV export with H.264 or H.265.</p>
+            <ul class="ticks">
+              <li>Real-ESRGAN on Vulkan — NVIDIA, AMD or Intel</li>
+              <li>Original audio preserved automatically</li>
+              <li>Batch queue and safe cancellation</li>
+              <li>Unsigned installer — verify the checksum first</li>
+            </ul>
+          </div>
+
+          <div class="desktop__downloads">
+            <a class="dl-row" href="downloads/Frame-Labs-Setup-1.0.3.exe" download data-download="video-installer">
+              <span class="dl-row__icon" aria-hidden="true">↓</span>
+              <span class="dl-row__text">
+                <strong>Windows installer</strong>
+                <small>Frame-Labs-Setup-1.0.3.exe · 142 MB</small>
+              </span>
+              <span class="dl-row__cta">Download</span>
+            </a>
+            <a class="dl-row" href="downloads/Frame-Labs-Portable.zip" download data-download="video-portable">
+              <span class="dl-row__icon" aria-hidden="true">↓</span>
+              <span class="dl-row__text">
+                <strong>Portable ZIP</strong>
+                <small>Frame-Labs-Portable.zip · 190 MB</small>
+              </span>
+              <span class="dl-row__cta">Download</span>
+            </a>
+
+            <details class="checks">
+              <summary>
+                <span>SHA-256 checksums</span>
+                <span class="checks__hint">Verify both files</span>
+              </summary>
+              <div class="checks__body">
+                <div class="checks__row">
+                  <span>Installer</span>
+                  <code id="sum-video-installer">ECAE71F0F892B277690AB25BB90FD45C97D6F3F18FD126F447A375F688F49517</code>
+                  <button class="copy" data-copy="#sum-video-installer" aria-label="Copy installer checksum">Copy</button>
+                </div>
+                <div class="checks__row">
+                  <span>Portable</span>
+                  <code id="sum-video-portable">7A55FD8A41D73C480846ED6F529049342CAC28C5FAC4660ED08074039FF164C4</code>
+                  <button class="copy" data-copy="#sum-video-portable" aria-label="Copy portable checksum">Copy</button>
+                </div>
+                <a class="checks__link" href="downloads/CHECKSUMS.txt" download>Download CHECKSUMS.txt</a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------------- faq -->
+    <section class="section section--soft" id="faq">
+      <div class="wrap">
+        <div class="section__head section__head--center">
+          <span class="kicker">Questions</span>
+          <h2>Straight answers.</h2>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="faq">
+            <details>
+              <summary>Does the browser tool upload my video?</summary>
+              <p>No. The file is read in the tab with the File API, decoded by the browser and rendered into a canvas on your GPU. It is never sent to a server. The only network requests are this page and its own assets.</p>
+            </details>
+            <details>
+              <summary>Why does it open a new tab?</summary>
+              <p>The upscaler is a full workspace: preview canvas, timeline, shortcuts and a long-running export. Opening it separately keeps the landing page fast and gives the tool the whole window. Closing the tab ends the session.</p>
+            </details>
+            <details>
+              <summary>Is the browser upscaler AI?</summary>
+              <p>No. It uses separable Lanczos3 resampling plus an adjustable unsharp pass, rendered in WebGL2. The Windows Video Upscaler is the product that runs Real-ESRGAN neural models. The Engine field always states which path is active.</p>
+            </details>
+            <details>
+              <summary>Why does export take as long as the clip?</summary>
+              <p>Export uses the browser’s MediaRecorder, which captures the canvas and audio in real time. A one-minute clip takes about one minute. Keep the tab visible and in the foreground for a clean recording.</p>
+            </details>
+            <details>
+              <summary>Which export format will I get?</summary>
+              <p>The workspace lists only formats your browser can actually record. On current Chrome and Edge that usually means MP4 (H.264 + AAC) and/or WebM (VP9 + Opus). Firefox and Safari may offer a smaller list. There is no fake “MP4” button when the browser cannot mux it.</p>
+            </details>
+            <details>
+              <summary>Is the audio kept?</summary>
+              <p>Yes, when the browser exposes the clip’s audio track and the format supports it. You can uncheck “Keep the original audio” to export video only. Audio is audible while the export records, because the recorder captures the live element.</p>
+            </details>
+            <details>
+              <summary>How large can the output be?</summary>
+              <p>The canvas is capped at 8192 px per side and 34 MP. The workspace shows the exact output size for each scale and refuses anything over the cap instead of silently reducing it. Decoding also depends on what the browser supports.</p>
+            </details>
+            <details>
+              <summary>Can I use it offline?</summary>
+              <p>Yes, once the page and assets are loaded. The tool makes no upload or API calls, so it keeps working without a connection.</p>
+            </details>
+            <details>
+              <summary>Why does Windows warn about the desktop installer?</summary>
+              <p>The video installer is not code-signed yet, so SmartScreen may show “Unknown publisher”. Click <strong>More info</strong>, then <strong>Run anyway</strong> — and verify the SHA-256 checksum above before running it.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ closing -->
+    <section class="closing">
+      <div class="wrap">
+        <img src="assets/logo.svg" alt="" width="52" height="52">
+        <h2>Open a tab.<br>Upscale a clip.</h2>
+        <p>The workspace is one click away. Drop a video, set the scale, and take the export with you.</p>
+        <div class="closing__cta">
+          <a class="btn btn--light btn--lg" href="upscaler.html" target="_blank" rel="noopener">Open the Video Upscaler ↗</a>
+          <a class="btn btn--outline btn--lg" href="#desktop">Get the Windows app</a>
+        </div>
+        <span class="closing__meta">WebGL2 preview · Real-time export · Free</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <a class="brand" href="#top">
+          <img src="assets/logo.svg" alt="" width="30" height="30">
+          <span>Frame Labs</span>
+        </a>
+        <p>Local video upscaling. One mark, two ways to work.</p>
+        <span class="footer__copy">© 2026 Frame Labs</span>
+      </div>
+
+      <div class="footer__col">
+        <h5>Browser</h5>
+        <a href="upscaler.html" target="_blank" rel="noopener">Open the workspace</a>
+        <a href="#how">How it works</a>
+        <a href="#engine">Engine</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="footer__col">
+        <h5>Desktop</h5>
+        <a href="#desktop">Video Upscaler</a>
+        <a href="downloads/Frame-Labs-Setup-1.0.3.exe" download>Windows installer</a>
+        <a href="downloads/Frame-Labs-Portable.zip" download>Portable ZIP</a>
+        <a href="downloads/CHECKSUMS.txt" download>Checksums</a>
+        <a href="downloads/LICENSES.md" download>Licences</a>
+      </div>
+
+      <div class="footer__col">
+        <h5>System</h5>
+        <span>WebGL2 browser</span>
+        <span>Windows 10 / 11 for desktop</span>
+        <span>No account required</span>
+        <span>Nothing uploaded</span>
+      </div>
+    </div>
+    <div class="wrap footer__bottom">
+      <span>Frame Labs · Local upscaling</span>
+      <span>Made for creators.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/site.js"></script>
+</body>
+</html>
