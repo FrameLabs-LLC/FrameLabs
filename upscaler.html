@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame Labs — Browser Video Upscaler</title>
+  <meta name="description" content="Upscale video in your browser with a real WebGL2 pipeline. Preview at 2×, 3× or 4×, compare against the original, then export with the audio kept. Nothing is uploaded.">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/logo-512.png">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/workspace.css">
+</head>
+<body class="workspace">
+  <header class="ws-head">
+    <a class="brand" href="index.html" aria-label="Frame Labs home">
+      <img src="assets/logo.svg" alt="" width="28" height="28">
+      <span>Frame Labs</span>
+    </a>
+    <span class="ws-head__rule" aria-hidden="true"></span>
+    <span class="ws-head__name">Browser Video Upscaler</span>
+
+    <div class="ws-head__actions">
+      <span class="ws-status" id="wsStatus"><i aria-hidden="true"></i><span id="wsStatusText">No video</span></span>
+      <button id="openBtn" class="btn btn--ghost btn--sm" type="button">Upload</button>
+      <a class="btn btn--ghost btn--sm" href="index.html">Back to site</a>
+    </div>
+  </header>
+
+  <main class="ws-main">
+    <section class="ws-preview" aria-label="Video preview">
+      <div class="ws-preview__head">
+        <div class="ws-clip">
+          <strong id="clipName">No video loaded</strong>
+          <span id="clipMeta">MP4 · WebM · MOV — whatever this browser can decode</span>
+        </div>
+        <span class="ws-out" id="outLabel">Output —</span>
+      </div>
+
+      <div class="ws-stage" id="wsStage">
+        <div class="ws-drop" id="wsDrop" role="button" tabindex="0" aria-label="Drop a video here or choose a file">
+          <img class="ws-drop__mark" src="assets/logo.svg" alt="" width="50" height="50">
+          <strong>Drop a video here</strong>
+          <span>or click to choose a file</span>
+          <small>MP4 · WebM · MOV · OGG · up to 8192 px output</small>
+          <button type="button" class="btn btn--ghost btn--sm" id="sampleBtn">Try the sample clip</button>
+        </div>
+
+        <div class="ws-compare" id="wsCompare" style="--split: 50%; --ar: 1.77778" hidden>
+          <canvas id="glCanvas"></canvas>
+          <video id="video" playsinline preload="auto"></video>
+          <span class="ws-tag ws-tag--left">Original</span>
+          <span class="ws-tag ws-tag--right">Enhanced</span>
+          <div class="ws-line" aria-hidden="true"></div>
+          <button class="ws-handle" id="compareHandle" type="button" aria-label="Drag to compare">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>
+          </button>
+        </div>
+
+        <div class="ws-busy" id="wsBusy" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p id="busyText">Preparing</p>
+          <div class="bar" aria-hidden="true"><i id="busyBar"></i></div>
+        </div>
+      </div>
+
+      <div class="ws-transport">
+        <button class="ws-play" id="playBtn" type="button" disabled aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <span class="ws-time" id="timeLabel">0:00 / 0:00</span>
+        <input class="ws-seek" id="seek" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="Seek">
+        <button class="ws-mute" id="muteBtn" type="button" disabled aria-label="Mute preview">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/><path class="cross" d="m16 9 5 6m0-6-5 6" hidden/></svg>
+        </button>
+      </div>
+
+      <div class="ws-stats">
+        <div><span>Source</span><strong id="statSource">—</strong></div>
+        <div><span>Output</span><strong id="statOutput">—</strong></div>
+        <div><span>Engine</span><strong id="statEngine">Detecting…</strong></div>
+        <div><span>Rendered</span><strong id="statFps">—</strong></div>
+      </div>
+    </section>
+
+    <aside class="ws-panel" aria-label="Export settings">
+      <div class="ws-panel__block">
+        <h2>Settings</h2>
+
+        <div class="ws-field">
+          <div class="ws-label"><span>Scale</span><span id="scaleHint" class="ws-hint">2×</span></div>
+          <div class="segmented" role="radiogroup" aria-label="Scale">
+            <label><input type="radio" name="scale" value="2" checked><span>2×</span></label>
+            <label><input type="radio" name="scale" value="3"><span>3×</span></label>
+            <label><input type="radio" name="scale" value="4"><span>4×</span></label>
+          </div>
+        </div>
+
+        <div class="ws-field">
+          <div class="ws-label"><span>Detail</span><output id="detailValue" for="detailRange">35</output></div>
+          <input id="detailRange" type="range" min="0" max="100" step="5" value="35">
+        </div>
+
+        <div class="ws-field">
+          <label class="ws-label" for="fpsSelect"><span>Frame rate</span></label>
+          <select id="fpsSelect">
+            <option value="30" selected>30 fps</option>
+            <option value="24">24 fps</option>
+            <option value="60">60 fps</option>
+          </select>
+        </div>
+
+        <div class="ws-field">
+          <label class="ws-label" for="formatSelect"><span>Export format</span></label>
+          <select id="formatSelect"></select>
+        </div>
+
+        <div class="ws-field">
+          <div class="ws-label"><span>Bitrate</span><output id="bitrateValue" for="bitrateRange">16 Mbps</output></div>
+          <input id="bitrateRange" type="range" min="4" max="40" step="2" value="16">
+          <p class="ws-note" id="bitrateNote">—</p>
+        </div>
+
+        <label class="ws-check">
+          <input id="audioToggle" type="checkbox" checked>
+          <span>Keep the original audio</span>
+        </label>
+      </div>
+
+      <div class="ws-panel__block ws-export">
+        <button id="exportBtn" class="btn btn--light btn--block" type="button" disabled>Export video</button>
+        <button id="cancelBtn" class="btn btn--ghost btn--block" type="button" hidden>Cancel export</button>
+        <div class="ws-progress" id="exportProgress" hidden>
+          <div class="ws-label"><span id="exportStage">Recording</span><span id="exportPct">0%</span></div>
+          <div class="bar" aria-hidden="true"><i id="exportBar"></i></div>
+        </div>
+        <a id="downloadLink" class="btn btn--outline btn--block" href="#" download hidden>Download result</a>
+        <p class="ws-note">Export records the enhanced canvas in real time: a one-minute clip takes about one minute. Keep this tab visible while it runs.</p>
+      </div>
+
+      <div class="ws-panel__block ws-limits">
+        <h3>Limits</h3>
+        <p id="limitNote">Output is capped at 8192 px per side and 34 MP. The browser build is a GPU resampler, not a neural network.</p>
+      </div>
+    </aside>
+  </main>
+
+  <input id="fileInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/ogg" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/upscaler.js"></script>
+</body>
+</html>
